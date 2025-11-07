@@ -241,6 +241,10 @@ public class BaseConfig extends JFinalConfig {
         });
 
         JFlyFoxCache.init();
+
+        // 启动预警检查任务，每60秒执行一次
+        AsyncTaskExcutor.getInstance().postTask(new AlertCheckTask(), 0, 60000);
+
         System.out.println("##################################");
         System.out.println("############系统启动完成##########");
         System.out.println("##################################");
